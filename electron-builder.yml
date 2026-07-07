@@ -1,0 +1,33 @@
+appId: com.helmer.app
+productName: Helmer
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!engine/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+extraResources:
+  - from: resources/helmer-engine.exe
+    to: helmer-engine.exe
+  - from: build/icon.png
+    to: icon.png
+win:
+  executableName: helmer
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - nsis
+    - dir
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: Helmer
+  uninstallDisplayName: Helmer
+  createDesktopShortcut: always
+mac:
+  target:
+    - dmg
+linux:
+  target:
+    - AppImage
